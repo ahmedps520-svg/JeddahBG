@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeddah 1:1</title>
+<meta name="description" content="The whole city of Jeddah at real size, to drive in BeamNG.drive. Live progress, posts and what is left to build.">
+<link rel="icon" href="icon.svg"><link rel="preload" as="image" href="tiles/3/0_0.webp">
+<link rel="canonical" href="https://projects.mamar.site/JeddahBG/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://projects.mamar.site/JeddahBG/"><meta property="og:title" content="Jeddah 1:1"><meta property="og:description" content="The whole city of Jeddah at real size, to drive in BeamNG.drive. Live progress and what is left to build."><meta property="og:image" content="https://projects.mamar.site/JeddahBG/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#posts">Skip to the posts</a>
+<nav aria-label="Pages"><a class="home" href="#live">Jeddah 1:1</a><a class="keep" href="#posts">Posts</a><a class="keep" href="#left">What is left</a><a class="keep" href="vision.html">The vision</a></nav>
+
+<main>
+<section class="board" id="live" aria-label="Live progress">
+  <div class="stage"><canvas role="img" aria-label="The model of the whole city from the sea. Finished parts are in colour."></canvas></div>
+  <div class="water">
+    <header>
+      <h1>Jeddah is <b id="pc">…</b> built</h1>
+      <p>The whole city at real size, to drive in BeamNG.drive. <span id="drivable"></span></p>
+    </header>
+    <section aria-labelledby="h-now"><h2 id="h-now">Right now <time id="clock"></time></h2><ul id="jobs"></ul></section>
+    <section aria-labelledby="h-log"><h2 id="h-log">Minute by minute</h2><ol id="log"></ol><button id="more" type="button" hidden>Show earlier</button></section>
+  </div>
+</section>
+
+<section class="paper feed" id="posts">
+  <h2>Posts</h2>
+  <div id="feed"></div>
+</section>
+
+<section class="paper" id="left">
+  <div class="cols"><h2>What is left</h2>
+    <div><p>The map grows outward from Al Safa: first to the sea, then north to Cyan, then south to the oldest streets. A step counts as done when it has passed every stage, up to the tests in the game.</p>
+    <dl id="sums"></dl></div></div>
+  <ol id="steps"></ol>
+</section>
+
+<section class="paper dark" id="vision">
+  <a class="door" href="vision.html"><img loading="lazy" src="img/city_s.jpg" srcset="img/city_s.jpg 1600w, img/city.jpg 3840w" sizes="100vw" alt="The model of the whole city from above old Jeddah, looking north along the coast"><span><b>The vision</b> Drive the whole route, from Bab Sharif to Cyan</span></a>
+</section>
+</main>
+
+<footer>
+  <h2>Sources</h2>
+  <p>Streets, coast, districts: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, Open Database License</a>. Building outlines and heights: <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">GlobalBuildingAtlas</a>, partly under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, simplified and changed. Because of that licence this project earns no money. Ground: produced using <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus WorldDEM-30</a> © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+  <p>How the percentage is counted: every kilometre of street goes through six stages, map data 5 %, streets 25 %, known places 20 %, houses 25 %, street life 10 %, game tests 15 %.</p>
+  <p>BeamNG.drive® is a registered trademark of BeamNG GmbH. This is a private project without any connection to them, the city or the places shown.</p>
+</footer>
+<script src="data.js"></script><script src="city.js"></script><script src="home.js"></script>
+</body>
+</html>
