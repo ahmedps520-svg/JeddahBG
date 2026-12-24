@@ -21,7 +21,7 @@ new Stage(drive, (at, st) => {
 
 /* ---------- the order ---------- */
 const order = document.querySelector('#order'), list = order.querySelector('ol'), share = order.querySelector('.share'), whole = STEPS.at(-1).sum;
-list.innerHTML = STEPS.map(s => `<li><div class="plate"><p class="km">Step ${s.n} of ${STEPS.length}${s.n === 1 ? ', most of it in the game now' : ''}</p><h2>${s.en} <span lang="ar" dir="rtl">${s.ar}</span></h2><p>${s.n === 1 ? 'The start: 11 of 14 km² stand in the game, with streets, shops, traffic and people. The south end comes next.' : `Adds ${s.km2} km² and ${s.houses.toLocaleString('en')} buildings. The map is then ${s.sum} of ${whole} km².`}</p></div></li>`).join('');
+list.innerHTML = STEPS.map(s => `<li><div class="plate"><p class="km">Step ${s.n} of ${STEPS.length}${s.n === 1 ? ', in the game now' : ''}</p><h2>${s.en} <span lang="ar" dir="rtl">${s.ar}</span></h2><p>${s.n === 1 ? 'The start: all 14 km² stand in the game, with streets, shops, traffic and people.' : `Adds ${s.km2} km² and ${s.houses.toLocaleString('en')} buildings. The map is then ${s.sum} of ${whole} km².`}</p></div></li>`).join('');
 share.innerHTML = STEPS.map(s => `<span style="flex:${s.km2}"></span>`).join(''); const items = [...list.children], bars = [...share.children]; let grown = 0;
 new Stage(order, (at, st) => {
   const top = list.offsetTop; grown = clamp((at + st.h * .77 - top) / items[0].offsetHeight, 0, STEPS.length); const c = start(st); if (st.wide) return {...c, ay: .47};
