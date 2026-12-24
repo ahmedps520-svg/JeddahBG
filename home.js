@@ -1,7 +1,8 @@
 'use strict';
 /* The tracker.  On the PC live/live.py rewrites live.js every few seconds; it calls LIVE({...}) and is loaded as a script, so the page also works when it is opened straight from the disk.
-   Online the same numbers come from the branch "live" of the repository, where live/publish.py puts them about once a minute; live.js is then only the state of the last update of the page. */
-const ONLINE = /(mamar\.site|github\.io)$/.test(location.hostname), NUMBERS = 'https://raw.githubusercontent.com/ahmedps520-svg/JeddahBG/live/live.json';
+   Online the same numbers come from the branch "live" of the repository, where live/publish.py puts them about once a minute; live.js is then only the state of the last update of the page.
+   The first address is fresh but answers only 60 times an hour per visitor, the second may be five minutes behind. */
+const ONLINE = /(mamar\.site|github\.io)$/.test(location.hostname), NUMBERS = ['https://api.github.com/repos/ahmedps520-svg/JeddahBG/contents/live.json?ref=live', 'https://raw.githubusercontent.com/ahmedps520-svg/JeddahBG/live/live.json'];
 const $ = q => document.querySelector(q), num = (v, d = 0) => v.toLocaleString('en', {minimumFractionDigits: d, maximumFractionDigits: d}), two = v => String(v).padStart(2, '0');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const when = t => new Date(t * 1000), hm = t => two(when(t).getHours()) + ':' + two(when(t).getMinutes()), day = t => when(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'long'});
@@ -72,9 +73,9 @@ strip.canvas.addEventListener('pointerleave', () => { hover = null; strip.dirty 
 strip.canvas.addEventListener('click', e => { const s = pick(e), d = s && document.getElementById('step' + s.n); if (d) { d.open = true; d.scrollIntoView({block: 'center'}); d.firstElementChild.focus({preventScroll: true}); } });
 
 (function load() { const s = document.createElement('script'); s.src = 'live.js?' + Date.now(); s.onload = s.onerror = () => { s.remove(); ONLINE ? newer() : setTimeout(load, document.hidden ? 20000 : 5000); }; document.head.append(s); })();
-let next = 0;
+let next = 0, asked = 0;
 async function newer() {
-  clearTimeout(next); if (!document.hidden) try { const r = await fetch(NUMBERS + '?' + Math.floor(Date.now() / 60000)); if (r.ok) { const d = await r.json(); if (!L || d.now > L.now) LIVE(d); } } catch { /* no connection: the next minute tries again */ }
-  next = setTimeout(newer, 60000);
+  clearTimeout(next); next = setTimeout(newer, 90000); if (document.hidden || Date.now() - asked < 60000) return; asked = Date.now();
+  for (const u of NUMBERS) try { const a = await fetch(u, {headers: {Accept: 'application/vnd.github.raw+json'}}); if (a.ok) { const d = await a.json(); if (!L || d.now > L.now) LIVE(d); return; } } catch { /* no connection: the other address, then the next round */ }
 }
-if (ONLINE) document.addEventListener('visibilitychange', () => document.hidden || newer());
+if (ONLINE) document.addEventListener('visibilitychange', newer);
