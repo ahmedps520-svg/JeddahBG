@@ -36,6 +36,7 @@ setInterval(() => { if (!L) return; const old = Date.now() / 1000 - L.now, on = 
 /* ---------- posts ---------- */
 function feed() {
   const box = $('#feed'), key = L.posts.map(p => p.t).join(); if (box.dataset.key === key) return; box.dataset.key = key;
+  const top = L.posts[0], link = $('#newest'); if (top) { link.hidden = false; link.replaceChildren(...(top.img ? [el('img', {src: top.img[0], alt: ''})] : []), el('span', {textContent: `Newest post, ${day(top.t)} ${hm(top.t)}`}), el('b', {textContent: top.title})); }
   box.replaceChildren(...L.posts.map((p, i) => el('article', {className: 'post' + (p.img ? '' : ' plain')},
     p.img ? el('figure', {className: 'n' + Math.min(3, p.img.length)}, ...p.img.map(f => el('a', {href: f}, el('img', {src: f, alt: `Picture for “${p.title}”`, loading: i ? 'lazy' : 'eager'})))) : null,
     el('div', {}, el('time', {dateTime: when(p.t).toISOString(), textContent: `${day(p.t)}, ${hm(p.t)}`}), el('h3', {textContent: p.title}), ...p.text.split('\n').map(t => el('p', {textContent: t}))))));
